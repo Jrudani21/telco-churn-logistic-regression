@@ -20,9 +20,10 @@ jobs:
       - name: Lint
         run: ruff check --select E9,F63,F7,F82 .
       - name: Fetch data (IBM copy of the Kaggle Telco churn file)
-
+        run: |
           mkdir -p data
-          curl -sSfL -o data/WA_Fn-UseC_-Telco-Customer-Churn.csv https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv      - name: Smoke run
+          curl -sSfL -o data/WA_Fn-UseC_-Telco-Customer-Churn.csv https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+      - name: Smoke run
         env:
           MPLBACKEND: Agg
         run: python churn_analysis.py
