@@ -146,7 +146,7 @@ source("churn_analysis.R")
 
 ### Python
 ```bash
-pip install pandas numpy matplotlib seaborn scikit-learn statsmodels
+pip install -r requirements.txt
 python churn_analysis.py
 ```
 
