@@ -28,6 +28,13 @@ from sklearn.preprocessing import OneHotEncoder
 import warnings
 warnings.filterwarnings("ignore")
 
+# Reproducibility: fixed seed for anything stochastic, and an output folder
+# that exists before the first savefig().
+SEED = 42
+np.random.seed(SEED)
+from pathlib import Path
+Path("figures").mkdir(exist_ok=True)
+
 # %% [markdown]
 # ## 1. Load & Clean Data
 
@@ -175,6 +182,10 @@ df_model = pd.get_dummies(
 )
 df_model.columns = [c.replace(" ", "_").replace("-", "_")
                     for c in df_model.columns]
+# "No internet service" levels of TechSupport/OnlineSecurity duplicate
+# InternetService_No exactly, which makes the design matrix singular.
+# Drop them so Logit can be fit (R's glm() drops these aliased terms itself).
+df_model = df_model.loc[:, ~df_model.columns.str.endswith("No_internet_service")]
 
 X_sm = sm.add_constant(df_model.drop("Churn_bin", axis=1))
 y_sm = df_model["Churn_bin"]

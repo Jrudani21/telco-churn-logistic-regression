@@ -13,6 +13,7 @@ library(broom)
 library(caret)
 library(pROC)
 library(car)
+dir.create("figures", showWarnings = FALSE)
 
 # ── 1. Load & Clean Data ──────────────────────────────────────
 # Download from: https://www.kaggle.com/datasets/blastchar/telco-customer-churn
@@ -164,3 +165,6 @@ cat("• Customers without TechSupport/OnlineSecurity churn more.\n")
 cat("  Bundling these services may improve retention.\n")
 cat("• Each additional month of tenure reduces churn odds.\n")
 cat("  Focus retention efforts on customers in first 12 months.\n")
+
+# Record the exact R and package versions used for this run.
+writeLines(capture.output(sessionInfo()), "R_session_info.txt")
